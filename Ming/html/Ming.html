@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capybara Sorry</title>
+    <link rel="stylesheet" href="Ming.css">
+</head>
+<body>
+    <div class="fixed-viewport" id="main-container">
+        
+        <!-- Top banner section -->
+        <div class="top-row">
+            <img src="/image/watermelon, frog, and crown.png" alt="Banner" class="banner-img">
+        </div>
+
+        <!-- Middle Section: Text Box + Crying Capy -->
+        <div class="middle-row">
+            <div class="sorry-box">
+                <div class="sorry-text">
+                    <h1>Hello Lia Ganday</h1>
+                    <h1>Sorry</h1>
+                </div>
+                <div class="crying-capy-container">
+                    <img src="/image/small.png" alt="Crying" class="small-crying">
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle-Lower: Pouting Capy (Centered) -->
+        <div class="pouting-row">
+            <img src="/image/Main.png" alt="Pouting" class="pouting-capy">
+        </div>
+
+        <!-- Bottom row: flower capy + buttons + boba capy -->
+        <div class="bottom-row">
+            <div class="bottom-content">
+                <div class="left-capy-group">
+                    <img src="/image/flower.png" alt="Flower" class="flower-capy">
+                    <span class="heart-icon">💖</span>
+                </div>
+                <div class="buttons-group">
+                    <button class="yes-btn">
+                        <span>Yes</span>
+                        <img src="/image/yescap.png" alt="Happy" class="btn-icon yes-icon">
+                    </button>
+                    <button class="no-btn">
+                        <span>No</span>
+                        <img src="/image/nocap.png" alt="No" class="btn-icon">
+                    </button>
+                </div>
+                <img src="/image/boba.png" alt="Boba" class="boba-capy">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.querySelector('.yes-btn');
+        const noBtn = document.querySelector('.no-btn');
+        const sideCapys = [document.querySelector('.left-capy-group'), document.querySelector('.boba-capy')];
+        let yesScale = 1;
+        let mouseX = 0;
+        let mouseY = 0;
+
+        // Track mouse position globally
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function createHearts() {
+            const container = document.body;
+            const rect = yesBtn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '💖';
+                heart.style.left = `${centerX}px`;
+                heart.style.top = `${centerY}px`;
+                heart.style.setProperty('--x-offset', `${(Math.random() - 0.5) * 200}px`);
+                heart.style.animationDelay = `${Math.random() * 0.5}s`;
+                container.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => heart.remove(), 2500);
+            }
+        }
+
+        yesBtn.addEventListener('click', () => {
+            createHearts();
+            // Wait for hearts to start floating before navigating
+            setTimeout(() => {
+                window.location.href = 'Ming2.html';
+            }, 1000);
+        });
+
+        noBtn.addEventListener('mouseover', () => {
+            // Move No button away to a random position
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            // Make Yes button bigger
+            yesScale += 0.2;
+            
+            // YES BUTTON STEALS THE MOUSE POSITION
+            // We set it to fixed so it can jump to the mouse coordinates
+            yesBtn.style.position = 'fixed';
+            yesBtn.style.left = `${mouseX - (yesBtn.offsetWidth / 2)}px`;
+            yesBtn.style.top = `${mouseY - (yesBtn.offsetHeight / 2)}px`;
+            yesBtn.style.transform = `scale(${yesScale})`;
+            yesBtn.style.zIndex = '9999'; // Ensure it's on top
+        });
+    </script>
+</body>
+</html>

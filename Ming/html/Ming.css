@@ -1,0 +1,246 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #f79e63;
+    font-family: 'Arial Black', sans-serif;
+}
+
+.fixed-viewport {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Change to center to control spacing with gap/margins */
+    align-items: center;
+    gap: 5vh; /* Controlled gap between rows */
+    padding: 2vh 0;
+}
+
+/* Top Row - MAS MALAKI */
+.top-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.banner-img {
+    height: 18vh; /* Reduced to fit all elements */
+    width: auto;
+}
+
+/* Middle Row - MAS MALAKI */
+.middle-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.sorry-box {
+    background-color: #e68a4d;
+    padding: 2vh 6vw; /* Binawasan vertical padding */
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 3vw;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.sorry-text h1 {
+    font-size: clamp(2rem, 6vh, 5rem); /* Nilakihan font */
+    font-weight: 900;
+    font-style: italic;
+    color: #000;
+    line-height: 1.0;
+    margin: 0;
+}
+
+.crying-capy-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sorry-label {
+    font-size: clamp(0.8rem, 1.5vh, 1.2rem);
+    font-weight: 900;
+}
+
+.small-crying {
+    height: 20vh; /* Increased from 12vh */
+    width: auto;
+    animation: crying 1.5s ease-in-out infinite;
+}
+
+/* Pouting Row - MAS MALAKI */
+.pouting-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: -2vh; /* Pull pouting capy slightly closer to box */
+}
+
+.pouting-capy {
+    height: 25vh; /* Balanced to fit on screen */
+    width: auto;
+    animation: pouting 2s ease-in-out infinite;
+}
+
+/* Bottom Row - MAS MALAKI */
+.bottom-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: -15vh; /* Pulls the bottom row significantly UP towards the pouting capy */
+}
+
+.bottom-content {
+    display: flex;
+    align-items: flex-end;
+    gap: 2vw;
+}
+
+.left-capy-group {
+    display: flex;
+    align-items: flex-end;
+}
+
+.flower-capy {
+    height: 30vh; /* Scaled down slightly */
+    width: auto;
+    animation: happy-bounce 2.5s ease-in-out infinite;
+}
+
+.heart-icon {
+    font-size: 5vh; /* Binawasan para magkasya */
+    margin-left: -2vw;
+    margin-bottom: 8vh;
+    animation: pulse-heart 1s ease-in-out infinite;
+}
+
+.buttons-group {
+    display: flex;
+    gap: 3vw;
+    margin-bottom: 5vh; /* Reduced margin-bottom to keep it inside view */
+    min-width: 40vw; /* Added to maintain space */
+    justify-content: center;
+}
+
+button {
+    background-color: #ff3e3e;
+    border: none;
+    border-radius: 100px;
+    padding: 2vh 4vw; /* Slightly adjusted padding */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2vw; /* Increased gap */
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    height: 12vh; /* Reduced button height back to original proportions */
+    transition: transform 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+button span {
+    font-size: clamp(1.5rem, 4vh, 3rem); /* Adjusted font size */
+    font-weight: 900;
+}
+
+.btn-icon {
+    height: 16vh; /* Standardized height for both icons */
+    width: auto;
+    object-fit: contain;
+}
+
+/* Specific icons now share the same standardized height */
+.yes-icon {
+    height: 16vh; 
+    animation: excited 0.8s ease-in-out infinite;
+}
+
+.no-btn .btn-icon {
+    height: 16vh;
+    animation: shivering 0.5s linear infinite;
+}
+
+.boba-capy {
+    height: 30vh; /* Scaled down slightly */
+    width: auto;
+    animation: boba-sip 3s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes crying {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes pouting {
+    0%, 100% { transform: scale(1) rotate(0); }
+    50% { transform: scale(1.05) rotate(-2deg); }
+}
+
+@keyframes happy-bounce {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+@keyframes pulse-heart {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+@keyframes excited {
+    0%, 100% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-10px) scale(1.1); }
+    75% { transform: translateY(5px) scale(0.95); }
+}
+
+@keyframes shivering {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+@keyframes boba-sip {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02) translateY(-2px); }
+}
+
+.floating-heart {
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: floatUp 2s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x-offset), -300px) scale(1.5);
+        opacity: 0;
+    }
+}

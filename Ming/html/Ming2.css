@@ -1,0 +1,138 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #f79e63;
+    font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+}
+
+.success-viewport {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: none !important; /* Force remove any background images */
+}
+
+/* 1. The Central Box (Now contains walking capy) */
+.thanks-box {
+    position: absolute;
+    top: 50vh;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #d87b3e; /* Dark orange */
+    padding: 20px;
+    width: 60vw;
+    height: 30vh;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 5;
+}
+
+.box-img {
+    height: 25vh;
+    width: auto;
+    z-index: 15;
+    animation: walk-bounce 1s ease-in-out infinite;
+}
+
+/* 2. Sitting Celebrate Capy - Top Right sitting on box */
+.celebrate-img {
+    position: absolute;
+    top: 30vh;
+    left: 70%;
+    transform: translate(-50%, -50%);
+    height: 35vh;
+    width: auto;
+    z-index: 10;
+    animation: celebrate-jump 1.2s ease-in-out infinite;
+}
+
+/* 3. Top Left Sticker Capy (thank.png) - Top Left corner of the box */
+.sticker-capy {
+    position: absolute;
+    top: 30vh;
+    left: 30%;
+    transform: translate(-50%, -50%);
+    height: 32vh;
+    width: auto;
+    z-index: 12;
+    animation: sticker-wiggle 3s ease-in-out infinite;
+}
+
+/* 4. Heart Capy (now at the bottom) */
+.bottom-img {
+    position: absolute;
+    bottom: 2vh;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 40vh;
+    width: auto;
+    z-index: 10;
+    animation: heart-sway 2.5s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes walk-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes celebrate-jump {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -60%) scale(1.05); }
+}
+
+@keyframes sticker-wiggle {
+    0%, 100% { transform: translate(-50%, -50%) rotate(0); }
+    25% { transform: translate(-50%, -50%) rotate(-3deg); }
+    75% { transform: translate(-50%, -50%) rotate(3deg); }
+}
+
+@keyframes heart-sway {
+    0%, 100% { transform: translateX(-50%) rotate(-5deg); }
+    50% { transform: translateX(-50%) rotate(5deg); }
+}
+
+.floating-heart-img {
+    position: fixed;
+    bottom: -50px;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 2;
+    animation: floatBottomToTop var(--duration) linear forwards;
+}
+
+@keyframes floatBottomToTop {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) translateX(var(--x-offset)) rotate(var(--rotation));
+        opacity: 0;
+    }
+}
+
+
+
+

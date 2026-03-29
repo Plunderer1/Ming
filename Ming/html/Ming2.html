@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ming2 - Success!</title>
+    <link rel="stylesheet" href="Ming2.css">
+</head>
+<body>
+    <div class="success-viewport">
+        <!-- 1. The Central Box (Now contains walking capy) -->
+        <div class="thanks-box">
+            <img src="/image/thanks.png" alt="Thanks" class="box-img">
+        </div>
+
+        <!-- 2. Sitting Celebrate Capy (sitting on top of box) -->
+        <img src="/image/celebrate.png" alt="Celebrate" class="celebrate-img">
+        
+        <!-- 3. Top Left Sticker Capy (left of celebrate) -->
+        <img src="/image/thank.png" alt="Thank You" class="sticker-capy">
+
+        <!-- 4. Heart Capy (now at the bottom) -->
+        <img src="/image/happy.png" alt="Happy" class="bottom-img">
+    </div>
+
+    <script>
+        function createFloatingHeart() {
+            const container = document.body;
+            const heart = document.createElement('img');
+            
+            // Randomly choose blue or green heart
+            const isBlue = Math.random() > 0.5;
+            heart.src = isBlue ? '/image/blueheart.png' : '/image/greenheart.png';
+            heart.className = 'floating-heart-img';
+            
+            // Random horizontal position
+            const startX = Math.random() * window.innerWidth;
+            heart.style.left = `${startX}px`;
+            
+            // Random size between 30px and 60px
+            const size = 30 + Math.random() * 30;
+            heart.style.width = `${size}px`;
+            heart.style.height = 'auto';
+            
+            // Custom properties for animation
+            heart.style.setProperty('--x-offset', `${(Math.random() - 0.5) * 200}px`);
+            heart.style.setProperty('--duration', `${5 + Math.random() * 5}s`);
+            heart.style.setProperty('--rotation', `${(Math.random() - 0.5) * 360}deg`);
+            
+            container.appendChild(heart);
+            
+            // Remove after animation completes
+            setTimeout(() => heart.remove(), 10000);
+        }
+
+        // Create a new heart every 400ms
+        setInterval(createFloatingHeart, 400);
+        
+        // Initial batch of hearts
+        for(let i = 0; i < 5; i++) {
+            setTimeout(createFloatingHeart, Math.random() * 2000);
+        }
+    </script>
+</body>
+</html>
